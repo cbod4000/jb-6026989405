@@ -133,7 +133,7 @@ function jbInit(root){
   root.querySelectorAll('.jc.jf').forEach(function(el){if(!el.hidden)vis++});
   cnt.textContent='공고 '+vis+'건'+((fv||ff)?' (거르기 적용)':'');var em=root.querySelector('.sec .empty:last-of-type');if(emp)emp.hidden=vis>0;}
  root.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){root.querySelectorAll('.chips button').forEach(function(x){x.classList.toggle('on',x===b)});fk=b.dataset.k;fv=b.dataset.v;upd();};});
- root.querySelectorAll('.fchip').forEach(function(b){b.onclick=function(){var on=!b.classList.contains('on');root.querySelectorAll('.fchip').forEach(function(x){x.classList.remove('on')});if(on)b.classList.add('on');ff=on?b.dataset.ff:'';upd();};});
+ root.querySelectorAll('.fchip').forEach(function(b){b.onclick=function(){var on=!b.classList.contains('on');root.querySelectorAll('.fchip').forEach(function(x){x.classList.remove('on')});if(on)b.classList.add('on');ff=on?b.dataset.ff:'';upd();if(on){var c=[].slice.call(root.querySelectorAll('.jc.jf')).filter(function(x){return !x.hidden&&x.offsetParent!==null})[0];if(c){c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('flash');setTimeout(function(){c.classList.remove('flash')},1600);}}};});
  function resetAll(){fk='';fv='';ff='';root.querySelectorAll('.fchip').forEach(function(x){x.classList.remove('on')});root.querySelectorAll('.chips button').forEach(function(x,i){x.classList.toggle('on',i===0)});upd();}
  root.querySelectorAll('.ql').forEach(function(a){a.onclick=function(e){e.preventDefault();if(fv||ff)resetAll();var id=a.dataset.jid;
   var t=[].slice.call(root.querySelectorAll('[data-jid="'+id+'"]')).filter(function(x){return !x.classList.contains('ql')&&x.offsetParent!==null})[0];
