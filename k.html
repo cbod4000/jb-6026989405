@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>카카오 연결</title>
+<style>body{font-family:-apple-system,'Malgun Gothic',sans-serif;max-width:440px;margin:0 auto;padding:40px 20px;color:#1d2430}h2{font-size:21px}.c{word-break:break-all;background:#f4f5f7;border-radius:12px;padding:14px;font-size:15px;margin:12px 0}button{width:100%;min-height:50px;border:0;border-radius:12px;background:#fee500;font-size:17px;font-weight:700}p{font-size:16px;line-height:1.6}</style></head>
+<body><h2 id="h">카카오 연결</h2><p id="m"></p><div class="c" id="c"></div><button id="b">이 글자 복사하기</button>
+<script>var q=new URLSearchParams(location.search),c=q.get('code'),e=q.get('error');
+if(c){document.getElementById('h').textContent='동의 완료! 마지막 한 단계';document.getElementById('m').innerHTML='아래 버튼을 눌러 복사한 뒤, <b>정원 님께 카톡으로 그대로 보내 주세요.</b> (10분 안에)';document.getElementById('c').textContent='KAKAO:'+c;}
+else{document.getElementById('h').textContent='연결이 안 됐어요';document.getElementById('m').textContent='동의를 취소했거나 오류가 났습니다: '+(e||'정보 없음');document.getElementById('b').style.display='none';}
+document.getElementById('b').onclick=function(){navigator.clipboard.writeText('KAKAO:'+c).then(function(){document.getElementById('b').textContent='복사됨 ✔ 이제 정원 님께 붙여넣어 보내기'})};</script></body></html>
